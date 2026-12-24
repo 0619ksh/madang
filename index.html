@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5ef">
+    <title>마당 서점 | 도서 목록</title>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="wordmark" href="./">마당 서점</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="catalog-layout">
+            <section aria-labelledby="catalog-heading">
+                <h1 id="catalog-heading">도서 목록</h1>
+                <form id="book-search" role="search" aria-label="도서 검색">
+                    <label for="search-title">도서 제목</label>
+                    <div class="search-actions">
+                        <input id="search-title" name="title" type="search" placeholder="제목을 입력하세요">
+                        <button type="submit">검색</button>
+                        <button type="reset" class="secondary">전체 보기</button>
+                    </div>
+                </form>
+
+                <p id="catalog-status" class="status" role="status" aria-atomic="true"></p>
+                <p id="purchase-feedback" class="status purchase-status" role="status" aria-atomic="true"></p>
+                <ul id="book-list" class="book-list" aria-label="도서 목록"></ul>
+            </section>
+
+            <aside class="account-panel" aria-labelledby="account-heading">
+                <h2 id="account-heading">회원 계정</h2>
+
+                <form id="account-form" method="post">
+                    <fieldset id="account-fields" disabled>
+                        <label for="account-email">이메일</label>
+                        <input id="account-email" type="email" autocomplete="email" required>
+                        <label for="account-password">비밀번호</label>
+                        <input id="account-password" type="password" autocomplete="current-password" required>
+                        <div class="account-actions">
+                            <button id="account-submit" type="submit">로그인</button>
+                            <button id="account-switch" type="button" class="secondary">회원가입</button>
+                        </div>
+                    </fieldset>
+                </form>
+
+                <div id="account-session" hidden>
+                    <p id="account-user"></p>
+                    <button id="account-logout" class="secondary" type="button" disabled>로그아웃</button>
+                    <a class="account-orders-link" href="#my-orders">내 주문 보기</a>
+                </div>
+
+                <p id="account-status" class="status account-status" role="status" aria-atomic="true"></p>
+            </aside>
+        </div>
+
+        <section id="my-orders" class="orders-panel" aria-labelledby="orders-heading" hidden>
+            <h2 id="orders-heading">내 주문</h2>
+            <p id="orders-status" class="status" role="status" aria-atomic="true"></p>
+            <ul id="orders-list" class="orders-list" aria-label="내 주문 목록"></ul>
+        </section>
+
+        <template id="order-card">
+            <li class="order-card">
+                <h3 class="order-title"></h3>
+                <p class="order-quantity"></p>
+                <p class="order-unit-price"></p>
+                <p class="order-total"></p>
+                <time class="order-date"></time>
+            </li>
+        </template>
+        <noscript>도서를 조회하려면 브라우저에서 JavaScript를 활성화해 주세요.</noscript>
+
+        <template id="book-card">
+            <li class="book-card">
+                <h2 class="book-title"></h2>
+                <p class="book-author"></p>
+                <p class="book-price"></p>
+                <form class="purchase-form" novalidate>
+                    <label>수량
+                        <input class="purchase-quantity" type="number" min="1" max="10" step="1" value="1" required>
+                    </label>
+                    <button type="submit">모의 구매</button>
+                </form>
+                <p class="purchase-status status" role="status" aria-atomic="true"></p>
+            </li>
+        </template>
+    </main>
+</body>
+</html>

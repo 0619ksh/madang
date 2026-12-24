@@ -1,0 +1,289 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light;
+    font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: #24362c;
+    background: #f8f5ef;
+    line-height: 1.55;
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    width: min(100% - 2.5rem, 70rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    padding-block: 1rem;
+    border-bottom: 1px solid #e3ded3;
+}
+
+.wordmark {
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+main {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+h1 {
+    margin: 0 0 1.75rem;
+    font-size: clamp(2.125rem, 6vw, 3.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.06em;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+input, button {
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #a8b1a6;
+    border-radius: 0.5rem;
+    font: inherit;
+    color: inherit;
+}
+
+input {
+    flex: 1 1 15rem;
+    min-width: 0;
+    max-width: 28rem;
+    background: #fffefa;
+}
+
+button {
+    cursor: pointer;
+    border-color: #285440;
+    background: #285440;
+    color: #fff;
+    font-weight: 700;
+}
+
+button:hover {
+    background: #1b3e2e;
+}
+
+button.secondary {
+    border-color: #a8b1a6;
+    background: transparent;
+    color: #285440;
+}
+
+button.secondary:hover {
+    background: #e9eee5;
+}
+
+:focus-visible {
+    outline: 2px solid #275e90;
+    outline-offset: 3px;
+}
+
+.status {
+    min-height: 1.55em;
+    margin: 2rem 0 1rem;
+    color: #505d52;
+}
+
+.status[data-error="true"] {
+    color: #922f28;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 10rem;
+    padding: 1.125rem 1.25rem;
+    overflow-wrap: anywhere;
+    border: 1px solid #e3ded3;
+    border-top: 3px solid #799280;
+    border-radius: 0.625rem;
+    background: #fffefa;
+}
+
+.book-title {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.35;
+}
+
+.book-author {
+    margin: 0.4rem 0 0.85rem;
+    color: #505d52;
+}
+
+.book-price {
+    margin: auto 0 0;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+    align-items: start;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.account-panel {
+    padding: 1.125rem;
+    border: 1px solid #e3ded3;
+    border-radius: 0.625rem;
+    background: #fffefa;
+}
+
+.account-panel h2 {
+    margin: 0 0 0.875rem;
+    font-size: 1.125rem;
+}
+
+.account-panel fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.account-panel input {
+    width: 100%;
+    margin-bottom: 0.875rem;
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.account-status {
+    min-height: 0;
+    margin: 0.875rem 0 0;
+}
+
+.account-status:empty {
+    margin: 0;
+}
+
+#account-user {
+    margin: 0 0 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.account-panel button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 45rem) {
+    .catalog-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.purchase-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+}
+
+.purchase-form label {
+    margin: 0;
+}
+
+.purchase-quantity {
+    display: block;
+    width: 5rem;
+    margin-top: 0.25rem;
+}
+
+.purchase-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.purchase-status {
+    min-height: 0;
+    margin: 0.5rem 0 0;
+}
+
+.purchase-status:empty {
+    margin: 0;
+}
+
+.account-orders-link {
+    display: inline-block;
+    margin-left: 0.5rem;
+    color: #285440;
+    font-weight: 700;
+}
+
+.orders-panel {
+    margin-top: 2rem;
+}
+
+.orders-panel h2 {
+    margin: 0;
+}
+
+.orders-panel .status {
+    margin: 0.5rem 0 1rem;
+}
+
+.orders-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.order-card {
+    padding: 1rem 1.125rem;
+    overflow-wrap: anywhere;
+    border: 1px solid #e3ded3;
+    border-radius: 0.625rem;
+    background: #fffefa;
+}
+
+.order-card h3,
+.order-card p {
+    margin: 0 0 0.25rem;
+}
+
+.order-total {
+    font-weight: 800;
+}
+
+.order-date {
+    color: #505d52;
+}
